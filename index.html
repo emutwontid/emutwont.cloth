@@ -6,7 +6,7 @@
   <title>emutwont.cloth — Everyday Studio Wear</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Space Grotesk (Tegas, Modern, Regular 400 & Bold 700) -->
+  <!-- Google Fonts: Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,7 +18,6 @@
 
   <style>
     :root {
-      /* Default Theme: Outdoor (Warm Sage Studio) */
       --bg-overlay: rgba(24, 34, 28, 0.56);
       --bg-tint: #1f2d25;
       --accent-color: #4f6b54;
@@ -48,11 +47,9 @@
       overflow-x: hidden;
       background-color: var(--bg-tint);
       color: var(--text-primary);
-      transition: background-color 1s cubic-bezier(0.22, 1, 0.36, 1),
-        color 0.7s ease;
+      transition: background-color 1s cubic-bezier(0.22, 1, 0.36, 1), color 0.7s ease;
     }
 
-    /* Blurred Fashion Studio Background */
     .studio-bg {
       position: fixed;
       inset: -32px;
@@ -65,10 +62,8 @@
       background-position: center;
       filter: blur(20px) saturate(1.05);
       transform: scale(1.08);
-      transition: filter 1s ease, transform 1.2s ease;
     }
 
-    /* Dynamic Color Tint Overlay */
     .bg-color-overlay {
       position: fixed;
       inset: 0;
@@ -80,7 +75,6 @@
       backdrop-filter: blur(5px);
     }
 
-    /* Soft Studio Bokeh Orbs */
     .bokeh-orb {
       position: fixed;
       border-radius: 9999px;
@@ -92,7 +86,6 @@
       animation: drift 16s ease-in-out infinite alternate;
     }
 
-    /* Oversized Blurred Logo Watermark in Studio Background */
     .studio-logo-bg {
       position: fixed;
       inset: 0;
@@ -109,7 +102,6 @@
       opacity: 0.22;
       filter: blur(5px) drop-shadow(0 20px 60px rgba(0, 0, 0, 0.55));
       transform: scale(1.06) rotate(-2deg);
-      transition: opacity 0.8s ease, filter 0.8s ease, transform 1s ease;
     }
 
     @keyframes drift {
@@ -117,7 +109,6 @@
       100% { transform: translate(32px, -24px) scale(1.1); }
     }
 
-    /* Main Rounded Glass Showcase Card */
     .showcase-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -127,13 +118,9 @@
         0 30px 70px -20px rgba(0, 0, 0, 0.38),
         inset 0 1px 1px rgba(255, 255, 255, 0.42),
         0 0 80px -20px var(--glow-color);
-      transition:
-        background 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.9s ease,
-        box-shadow 1s ease;
+      transition: background 0.9s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.9s ease, box-shadow 1s ease;
     }
 
-    /* Soft Studio Halo behind floating garment */
     .studio-halo {
       background: radial-gradient(
         circle at 50% 45%,
@@ -142,10 +129,8 @@
         transparent 72%
       );
       filter: blur(36px);
-      transition: background 0.9s ease;
     }
 
-    /* Floating Garment Animation */
     .float-garment {
       animation: floatSmooth 5.2s ease-in-out infinite;
       filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.32));
@@ -157,7 +142,6 @@
       50% { transform: translateY(-15px) rotate(0.7deg); }
     }
 
-    /* Soft ground shadow beneath garment */
     .floor-shadow {
       animation: shadowPulse 5.2s ease-in-out infinite;
     }
@@ -167,32 +151,17 @@
       50% { transform: scaleX(0.84); opacity: 0.18; }
     }
 
-    /* Smooth SVG color transitions */
-    .garment-fill-base {
-      fill: var(--garment-base);
-      transition: fill 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .garment-fill-shadow {
-      fill: var(--garment-shadow);
-      transition: fill 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .garment-fill-highlight {
-      fill: var(--garment-highlight);
-      transition: fill 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .garment-fill-base { fill: var(--garment-base); transition: fill 0.8s ease; }
+    .garment-fill-shadow { fill: var(--garment-shadow); transition: fill 0.8s ease; }
+    .garment-fill-highlight { fill: var(--garment-highlight); transition: fill 0.8s ease; }
 
-    /* Swatch & Size Buttons */
-    .swatch-btn {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
+    .swatch-btn { transition: transform 0.25s ease, box-shadow 0.25s ease; }
     .swatch-btn.active {
       transform: scale(1.15);
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 8px 18px rgba(0, 0, 0, 0.28);
     }
 
-    .size-btn {
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .size-btn { transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
     .size-btn.active {
       background-color: var(--button-bg);
       color: var(--button-text);
@@ -201,34 +170,22 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     }
 
-    /* Toast */
-    .toast-enter {
-      transform: translate(-50%, 0) scale(1);
-      opacity: 1;
-    }
-    .toast-exit {
-      transform: translate(-50%, 20px) scale(0.95);
-      opacity: 0;
-    }
+    .toast-enter { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    .toast-exit { transform: translate(-50%, 20px) scale(0.95); opacity: 0; }
   </style>
 </head>
 <body class="relative min-h-screen flex flex-col justify-between selection:bg-white/30">
-  <!-- Studio Background Layers -->
   <div class="studio-bg"></div>
   <div class="bg-color-overlay"></div>
-  <!-- Oversized Blurred emutwont.cloth Logo Backdrop -->
   <div class="studio-logo-bg" aria-hidden="true">
     <div id="bgLogoContainer" class="studio-logo-bg-inner flex items-center justify-center"></div>
   </div>
   <div class="bokeh-orb w-80 h-80 top-10 left-10" style="background: var(--accent-light);"></div>
   <div class="bokeh-orb w-96 h-96 bottom-12 right-12" style="background: var(--glow-color); animation-delay: -6s;"></div>
 
-  <!-- Main Wrapper -->
   <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 py-5 sm:py-7 flex flex-col min-h-screen justify-between gap-6">
-    
     <!-- TOP NAVIGATION -->
     <header class="flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-3 group">
         <div
           id="navLogoContainer"
@@ -240,14 +197,12 @@
         </div>
       </a>
 
-      <!-- Center Nav Links -->
       <nav class="hidden md:flex items-center gap-7 px-6 py-2.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
         <button type="button" onclick="filterInfo('Baju')" class="text-xs font-bold tracking-[0.12em] uppercase opacity-90 hover:opacity-100 transition">Baju</button>
         <button type="button" onclick="filterInfo('Celana')" class="text-xs font-bold tracking-[0.12em] uppercase opacity-75 hover:opacity-100 transition">Celana</button>
         <button type="button" onclick="filterInfo('Studio')" class="text-xs font-bold tracking-[0.12em] uppercase opacity-75 hover:opacity-100 transition">Lookbook</button>
       </nav>
 
-      <!-- Right Action: WA Cepat -->
       <div class="flex items-center gap-2.5">
         <button
           id="quickWaHeaderBtn"
@@ -262,15 +217,12 @@
       </div>
     </header>
 
-    <!-- MAIN ROUNDED GLASS SHOWCASE CARD -->
+    <!-- MAIN SHOWCASE CARD -->
     <main class="w-full my-auto">
       <div class="showcase-card rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-9 lg:p-12 relative overflow-hidden">
-        <!-- Subtle top studio sheen line -->
         <div class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-          
-          <!-- LEFT COLUMN: Minimalist Headline & WA CTA -->
           <div class="lg:col-span-4 flex flex-col items-start justify-center order-2 lg:order-1">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-[11px] font-bold tracking-[0.14em] uppercase mb-5">
               <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
@@ -282,9 +234,7 @@
               <span class="font-normal opacity-90">Without trying</span>
             </h1>
 
-            <p id="productDesc" class="text-sm sm:text-[15px] font-normal leading-relaxed opacity-85 max-w-xs mb-7">
-              Siluet santai berbahan katun fleece organik lembut dari studio emutwont.cloth untuk aktivitas harian Anda.
-            </p>
+            <p id="productDesc" class="text-sm sm:text-[15px] font-normal leading-relaxed opacity-85 max-w-xs mb-7"></p>
 
             <div class="flex flex-wrap items-center gap-3">
               <button
@@ -307,30 +257,22 @@
             </div>
           </div>
 
-          <!-- CENTER COLUMN: Floating Product Stage -->
           <div class="lg:col-span-5 relative flex flex-col items-center justify-center min-h-[290px] sm:min-h-[370px] order-1 lg:order-2">
-            <!-- Studio Radial Halo -->
             <div class="studio-halo absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full pointer-events-none"></div>
-
-            <!-- Floating Garment Container -->
             <div id="garmentStage" class="float-garment relative z-10 w-64 sm:w-80 lg:w-[21rem] h-64 sm:h-80 flex items-center justify-center select-none"></div>
-
-            <!-- Soft Ground Shadow -->
             <div class="floor-shadow w-44 sm:w-56 h-5 rounded-full bg-black/50 blur-xl mt-2"></div>
           </div>
 
-          <!-- RIGHT COLUMN: Price, Color Swatches, Size Selector -->
           <div class="lg:col-span-3 flex flex-col justify-center gap-6 order-3 lg:pl-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.16em] opacity-75 mb-1" id="productCategory">Baju</p>
-              <h2 id="productName" class="text-xl sm:text-2xl font-bold tracking-tight mb-2">CloudKnit Crewneck</h2>
+              <p class="text-xs font-bold uppercase tracking-[0.16em] opacity-75 mb-1" id="productCategory">Celana</p>
+              <h2 id="productName" class="text-xl sm:text-2xl font-bold tracking-tight mb-2">Black Jorts emutwont</h2>
               <div class="flex items-baseline gap-2">
-                <span id="productPrice" class="text-2xl sm:text-3xl font-bold tracking-tight">Rp. 185.000</span>
+                <span id="productPrice" class="text-2xl sm:text-3xl font-bold tracking-tight">Rp. 115.000</span>
               </div>
               <p class="text-[11px] font-normal opacity-70 mt-1">Pemesanan langsung terhubung ke WhatsApp Admin</p>
             </div>
 
-            <!-- Color Swatches -->
             <div>
               <div class="flex items-center justify-between mb-2.5">
                 <span class="text-xs font-bold uppercase tracking-[0.12em] opacity-85">Warna Studio</span>
@@ -339,7 +281,6 @@
               <div class="flex items-center gap-3 flex-wrap" id="colorSwatches"></div>
             </div>
 
-            <!-- Dynamic Size Selector -->
             <div>
               <div class="flex items-center justify-between mb-2.5">
                 <span class="text-xs font-bold uppercase tracking-[0.12em] opacity-85">Pilih Ukuran</span>
@@ -348,26 +289,20 @@
               <div class="flex items-center gap-2.5 flex-wrap" id="sizeOptions"></div>
             </div>
           </div>
-
         </div>
       </div>
     </main>
 
-    <!-- BOTTOM BAR: Tagline & Next Product Thumbnail -->
+    <!-- FOOTER -->
     <footer class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
       <div class="flex items-center gap-3 text-center sm:text-left">
         <span class="hidden sm:inline-block w-8 h-px bg-current opacity-40"></span>
         <div>
-          <p class="text-sm sm:text-base font-bold tracking-wide opacity-95">
-            Confidence, wrapped in warmth
-          </p>
-          <p class="text-[11px] font-normal opacity-70">
-            © 2026 emutwont.cloth — Studio Baju &amp; Celana Harian
-          </p>
+          <p class="text-sm sm:text-base font-bold tracking-wide opacity-95">Confidence, wrapped in warmth</p>
+          <p class="text-[11px] font-normal opacity-70">© 2026 emutwont.cloth — Studio Baju &amp; Celana Harian</p>
         </div>
       </div>
 
-      <!-- Next Product Thumbnail (Bottom Right) -->
       <button
         id="nextProductBtn"
         type="button"
@@ -376,8 +311,8 @@
         <div class="w-12 h-12 rounded-xl bg-white/20 border border-white/25 flex items-center justify-center overflow-hidden p-1.5" id="nextThumbSvg"></div>
         <div>
           <span class="block text-[10px] font-bold uppercase tracking-[0.14em] opacity-75">Produk Berikutnya</span>
-          <span class="block text-xs sm:text-sm font-bold leading-snug" id="nextProductTitle">Cargo Relax Pants</span>
-          <span class="block text-[11px] font-normal opacity-85" id="nextProductPrice">Rp. 245.000</span>
+          <span class="block text-xs sm:text-sm font-bold leading-snug" id="nextProductTitle">Black Jorts emutwont</span>
+          <span class="block text-[11px] font-normal opacity-85" id="nextProductPrice">Rp. 115.000</span>
         </div>
         <div class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center ml-1 group-hover:translate-x-0.5 transition">
           <i data-lucide="chevron-right" class="w-4 h-4"></i>
@@ -386,7 +321,7 @@
     </footer>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div
     id="toast"
     class="fixed bottom-6 left-1/2 z-50 px-5 py-3 rounded-full bg-black/85 text-white text-xs sm:text-sm font-bold backdrop-blur-xl border border-white/15 shadow-2xl flex items-center gap-2.5 pointer-events-none transition-all duration-300 toast-exit"
@@ -399,29 +334,19 @@
     // =====================================================================
     // KONFIGURASI TOKO (HANYA ANDA YANG BISA MENGEDIT BAGIAN INI DI FILE)
     // =====================================================================
-    const WA_NUMBER = '6281234567890'; // Ganti dengan nomor WA Anda (tanpa + atau spasi)
-    const BRAND_LOGO_URL = '';         // Isi URL gambar logo jika ada, kosongkan untuk pakai logo default
+    const WA_NUMBER = '6287846490709';
+    const BRAND_LOGO_URL = '';
 
     const PRODUCTS = [
       {
         id: 'prod-1',
-        name: 'CloudKnit Crewneck',
-        category: 'Baju',
-        price: 185000,
-        sizes: ['M', 'L', 'XL'],
-        desc: 'Siluet santai berbahan katun fleece organik lembut dari studio emutwont.cloth untuk aktivitas harian Anda.',
-        svgKey: 'crewneck',
-        image: '' // Isi URL foto produk jika ada
-      },
-      {
-        id: 'prod-2',
-        name: 'Cargo Relax Pants',
+        name: 'Black Jorts emutwont',
         category: 'Celana',
-        price: 245000,
-        sizes: ['M', 'L', 'XL'],
-        desc: 'Celana kargo potongan loose fit berbahan twill ringan dengan saku fungsional dan pinggang karet nyaman.',
+        price: 115000,
+        sizes: ['M', 'L'],
+        desc: 'Celana pendek santai warna hitam dengan pinggang karet elastis dan label bordir emutwont di saku belakang.',
         svgKey: 'pants',
-        image: '' // Isi URL foto produk jika ada
+        image: 'jort.webp'
       }
     ];
     // =====================================================================
@@ -434,26 +359,8 @@
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6"/>
           </filter>
         </defs>
-        <text
-          x="50%"
-          y="128"
-          text-anchor="middle"
-          fill="#ff0d0d"
-          font-family="'Pacifico', 'Brush Script MT', cursive"
-          font-size="112"
-          letter-spacing="1"
-          filter="url(#brushRed)"
-        >emutwont</text>
-        <text
-          x="456"
-          y="176"
-          text-anchor="middle"
-          fill="#e60a0a"
-          font-family="'Space Grotesk', sans-serif"
-          font-weight="700"
-          font-size="40"
-          letter-spacing="1.5"
-        >.cloth</text>
+        <text x="50%" y="128" text-anchor="middle" fill="#ff0d0d" font-family="'Pacifico', 'Brush Script MT', cursive" font-size="112" letter-spacing="1" filter="url(#brushRed)">emutwont</text>
+        <text x="456" y="176" text-anchor="middle" fill="#e60a0a" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="40" letter-spacing="1.5">.cloth</text>
       </svg>
     `;
 
@@ -561,23 +468,8 @@
     ];
 
     const GARMENT_SVGS = {
-      crewneck: `
-        <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <path class="garment-fill-shadow" d="M98 62 L52 96 L28 198 L68 210 L86 142 L86 270 L234 270 L234 142 L252 210 L292 198 L268 96 L222 62 C202 82 118 82 98 62 Z" />
-          <path class="garment-fill-base" d="M104 60 L58 94 L38 190 L66 198 L88 128 L88 262 L232 262 L232 128 L254 198 L282 190 L262 94 L216 60 C196 80 124 80 104 60 Z" />
-          <path class="garment-fill-highlight" d="M114 70 C140 86 180 86 206 70 L220 112 C180 128 140 128 100 112 Z" opacity="0.35" />
-          <rect class="garment-fill-shadow" x="88" y="250" width="144" height="16" rx="4" />
-        </svg>
-      `,
-      pants: `
-        <svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <path class="garment-fill-shadow" d="M98 44 L222 44 L240 282 L176 282 L160 126 L144 282 L80 282 Z" />
-          <path class="garment-fill-base" d="M102 48 L218 48 L234 274 L178 274 L160 118 L142 274 L86 274 Z" />
-          <rect class="garment-fill-highlight" x="98" y="44" width="124" height="18" rx="4" opacity="0.45" />
-          <rect class="garment-fill-shadow" x="102" y="138" width="28" height="44" rx="5" opacity="0.65" />
-          <rect class="garment-fill-shadow" x="190" y="138" width="28" height="44" rx="5" opacity="0.65" />
-        </svg>
-      `
+      crewneck: `<svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><path class="garment-fill-shadow" d="M98 62 L52 96 L28 198 L68 210 L86 142 L86 270 L234 270 L234 142 L252 210 L292 198 L268 96 L222 62 C202 82 118 82 98 62 Z" /><path class="garment-fill-base" d="M104 60 L58 94 L38 190 L66 198 L88 128 L88 262 L232 262 L232 128 L254 198 L282 190 L262 94 L216 60 C196 80 124 80 104 60 Z" /><path class="garment-fill-highlight" d="M114 70 C140 86 180 86 206 70 L220 112 C180 128 140 128 100 112 Z" opacity="0.35" /><rect class="garment-fill-shadow" x="88" y="250" width="144" height="16" rx="4" /></svg>`,
+      pants: `<svg viewBox="0 0 320 320" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><path class="garment-fill-shadow" d="M98 44 L222 44 L240 282 L176 282 L160 126 L144 282 L80 282 Z" /><path class="garment-fill-base" d="M102 48 L218 48 L234 274 L178 274 L160 118 L142 274 L86 274 Z" /><rect class="garment-fill-highlight" x="98" y="44" width="124" height="18" rx="4" opacity="0.45" /><rect class="garment-fill-shadow" x="102" y="138" width="28" height="44" rx="5" opacity="0.65" /><rect class="garment-fill-shadow" x="190" y="138" width="28" height="44" rx="5" opacity="0.65" /></svg>`
     };
 
     let currentProductIndex = 0;
@@ -589,7 +481,7 @@
     }
 
     function cleanWaNumber(val) {
-      return (val || '').replace(/\D/g, '') || '6281234567890';
+      return (val || '').replace(/\D/g, '') || '6287846490709';
     }
 
     let toastTimer = null;
@@ -610,7 +502,6 @@
     function renderBrandLogo() {
       const navEl = document.getElementById('navLogoContainer');
       const bgEl = document.getElementById('bgLogoContainer');
-
       if (BRAND_LOGO_URL) {
         if (navEl) navEl.innerHTML = `<img src="${BRAND_LOGO_URL}" alt="emutwont.cloth logo" class="h-full w-auto max-w-[110px] object-contain" />`;
         if (bgEl) bgEl.innerHTML = `<img src="${BRAND_LOGO_URL}" alt="" class="w-full h-auto max-h-[65vh] object-contain rounded-3xl" />`;
@@ -627,9 +518,7 @@
       Object.entries(theme.vars).forEach(([k, v]) => root.style.setProperty(k, v));
       document.getElementById('themeBadgeLabel').textContent = theme.badge;
       document.getElementById('selectedColorName').textContent = theme.name;
-      document.querySelectorAll('.swatch-btn').forEach((btn, i) => {
-        btn.classList.toggle('active', i === index);
-      });
+      document.querySelectorAll('.swatch-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
     }
 
     function renderSwatches() {
@@ -674,13 +563,13 @@
 
       const stage = document.getElementById('garmentStage');
       const updateContent = () => {
-        document.getElementById('productCategory').textContent = p.category || 'Baju';
+        document.getElementById('productCategory').textContent = p.category || 'Celana';
         document.getElementById('productName').textContent = p.name;
         document.getElementById('productPrice').textContent = formatRupiah(p.price);
         document.getElementById('productDesc').textContent = p.desc || '';
         stage.innerHTML = p.image
           ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-contain rounded-2xl drop-shadow-2xl" />`
-          : (GARMENT_SVGS[p.svgKey] || GARMENT_SVGS.crewneck);
+          : (GARMENT_SVGS[p.svgKey] || GARMENT_SVGS.pants);
         renderSizes(p.sizes);
 
         const nextThumb = document.getElementById('nextThumbSvg');
@@ -688,7 +577,7 @@
         document.getElementById('nextProductPrice').textContent = formatRupiah(nextP.price);
         nextThumb.innerHTML = nextP.image
           ? `<img src="${nextP.image}" alt="${nextP.name}" class="w-full h-full object-cover rounded-lg" />`
-          : (GARMENT_SVGS[nextP.svgKey] || GARMENT_SVGS.crewneck);
+          : (GARMENT_SVGS[nextP.svgKey] || GARMENT_SVGS.pants);
       };
 
       if (animate && stage) {
@@ -721,7 +610,7 @@
       const p = PRODUCTS[currentProductIndex];
       const theme = THEMES[currentThemeIndex];
       const msg = `Halo emutwont.cloth! Saya mau pesan:%0A• Produk: ${encodeURIComponent(p.name)}%0A• Kategori: ${encodeURIComponent(p.category)}%0A• Warna: ${encodeURIComponent(theme.name)}%0A• Ukuran: ${encodeURIComponent(currentSize)}%0A• Harga: ${encodeURIComponent(formatRupiah(p.price))}`;
-      window.open(`https://wa.me/${cleanWaNumber(6287846490709)}?text=${msg}`, '_blank');
+      window.open(`https://wa.me/${cleanWaNumber(WA_NUMBER)}?text=${msg}`, '_blank');
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -731,9 +620,7 @@
       applyTheme(0);
       renderProduct(0, false);
 
-      document.getElementById('nextProductBtn').addEventListener('click', () => {
-        renderProduct((currentProductIndex + 1) % PRODUCTS.length, true);
-      });
+      document.getElementById('nextProductBtn').addEventListener('click', () => renderProduct((currentProductIndex + 1) % PRODUCTS.length, true));
       document.getElementById('getLookBtn').addEventListener('click', orderViaWhatsApp);
       document.getElementById('quickWaHeaderBtn').addEventListener('click', orderViaWhatsApp);
       document.getElementById('quickInfoBtn').addEventListener('click', () => {
